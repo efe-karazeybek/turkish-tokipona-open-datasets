@@ -8,45 +8,21 @@ from pydantic import BaseModel
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-class Global27Entry(BaseModel):
-    tr: str              # Türkçe
-    tok: str             # Toki Pona
+class TrEnTokEntry(BaseModel):
+    tr: str              # Doğal Türkçe cümle
+    en: str              # Doğal İngilizce karşılığı
+    tok: str             # Saf Toki Pona (klasik pu kelimeleri)
     tok_literal_tr: str  # Toki Pona kelime kelime Türkçe karşılığı
-    en: str              # 1. İngilizce
-    zh: str              # 2. Mandarin Çincesi
-    hi: str              # 3. Hintçe
-    es: str              # 4. İspanyolca
-    ar: str              # 5. Standart Arapça
-    fr: str              # 6. Fransızca
-    bn: str              # 7. Bengalce
-    pt: str              # 8. Portekizce
-    ur: str              # 9. Urduca
-    id: str              # 10. Endonezce
-    de: str              # 11. Standart Almanca
-    ja: str              # 12. Japonca
-    pcm: str             # 13. Nijerya Pidgin
-    arz: str             # 14. Mısır Arapçası
-    mr: str              # 15. Marathi
-    te: str              # 16. Telugu
-    ha: str              # 17. Hausa
-    ta: str              # 18. Tamilce
-    pnb: str             # 19. Batı Pencapçası (Shahmukhi)
-    sw: str              # 20. Swahili
-    tl: str              # 21. Tagalog
-    ko: str              # 22. Korece
-    fa: str              # 23. Farsça
-    jv: str              # 24. Cava Dili
-    it: str              # 25. İtalyanca
     category: str
     grammar_verified: bool
 
 class BatchOutput(BaseModel):
-    items: list[Global27Entry]
+    items: list[TrEnTokEntry]
 
 os.makedirs("datasets", exist_ok=True)
 now_utc = datetime.now(timezone.utc)
 month_tag = now_utc.strftime("%Y_%m")
-file_path = f"datasets/top25_tr_tok_corpus_{month_tag}.jsonl"
+file_path = f"datasets/tr_en_tok_corpus_{month_tag}.jsonl"
 
 existing_tr = set()
 category_counts = Counter()
@@ -71,64 +47,41 @@ themes = [
 ]
 
 models_to_try = [
-    "gemini-3.5-flash-lite",
     "gemini-3-flash-preview",
+    "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
 ]
 
 total_added = 0
 
 for batch_idx, theme in enumerate(themes, start=1):
-    prompt = f"""
-    Açık kaynak çok dilli yapay zeka eğitim veri seti için 6 adet tamamen özgün,
-    birbirinden farklı ve doğal cümle üret; her birini aşağıdaki 27 dile paralel olarak çevir.
+    gen_prompt = f"""
+    Açık kaynak Türkçe - İngilizce - Toki Pona paralel yapay zeka eğitim veri seti için
+    40 adet tamamen özgün, birbirinden farklı ve doğal cümle üret.
     Odak Teması: {theme}.
-    Diller:
-    - tr: Türkçe
-    - tok: Toki Pona (klasik 'pu' kelimeleri ve doğru 'li / e / la / pi' grameri ile)
-    - tok_literal_tr: Toki Pona cümlenin kelime kelime Türkçe karşılığı
-    - en: İngilizce
-    - zh: Çince (Basitleştirilmiş Mandarin)
-    - hi: Hintçe
-    - es: İspanyolca
-    - ar: Standart Arapça (Modern Standart Arapça)
-    - fr: Fransızca
-    - bn: Bengalce
-    - pt: Portekizce
-    - ur: Urduca
-    - id: Endonezce
-    - de: Almanca
-    - ja: Japonca
-    - pcm: Nijerya Pidgin İngilizcesi
-    - arz: Mısır Arapçası
-    - mr: Marathi
-    - te: Telugu
-    - ha: Hausa
-    - ta: Tamilce
-    - pnb: Batı Pencapçası
-    - sw: Swahili
-    - tl: Tagalog
-    - ko: Korece
-    - fa: Farsça
-    - jv: Cava Dili
-    - it: İtalyanca
-    Kurallar:
-    1. Tüm dillerde anlam bütünlüğü ve doğallık %100 korunsun; mekanik kelime çevirisi yapma.
-    2. Her cümleyi tüm dillerde kendi içinde denetle ve sadece hatasızsa grammar_verified=true yap.
+
+    KESİN TOKİ PONA GRAMER VE SÖZLÜK KURALLARI:
+    1. Sadece klasik 120-137 'pu' kelimesini kullan (nimi sin veya uydurma birleşik kelimeler kullanma).
+    2. Doğru tamlamalar kur: çorba = telo moku, tuz = namako / namako walo, kahve = telo pimeja / telo wawa, telefon/ekran = ilo sitelen, istasyon = tomo tawa.
+    3. 'mi' ve 'sina' tek başına özne olduğunda ASLA 'li' ekleme (örneğin 'mi moku', 'sina pona'). Üçüncü tekil/çoğul öznelerde mutlaka 'li' kullan ('ona li pona', 'jan ni li toki').
+    4. Geçişli fiillerden önce mutlaka 'e' edatını kullan ('mi moku e telo moku').
+    5. Bağlam için 'la', tamlama gruplaması için 'pi' edatını doğru kullan.
+    6. Tırnak işareti (\" veya ') KULLANMA; aktarma cümlelerini 'toki e ni: ...' yapısıyla kur.
+    7. Türkçe (tr) ve İngilizce (en) cümleler tam anlamdaş ve doğal olsun; 'tok_literal_tr' ise Toki Pona cümlenin birebir kelime analizini versin.
     """
 
     response = None
     for attempt in range(4):
         model_name = models_to_try[(attempt + batch_idx) % len(models_to_try)]
         try:
-            print(f"Paket {batch_idx}/2 - Deneme {attempt + 1} ({model_name})")
+            print(f"Paket {batch_idx}/2 - Üretim Denemesi {attempt + 1} ({model_name})")
             response = client.models.generate_content(
                 model=model_name,
-                contents=prompt,
+                contents=gen_prompt,
                 config={
                     "response_mime_type": "application/json",
                     "response_schema": BatchOutput,
-                    "temperature": 0.95,
+                    "temperature": 0.9,
                 },
             )
             break
@@ -137,11 +90,43 @@ for batch_idx, theme in enumerate(themes, start=1):
             time.sleep(8)
 
     if response is None:
-        print(f"Paket {batch_idx} sunucu yoğunluğu nedeniyle atlandı.")
         continue
 
+    # 2. AŞAMA: UZMAN DENETÇİ (CRITIC) İLE TOKİ PONA GRAMER KONTROLÜ VE DÜZELTME
+    critic_prompt = f"""
+    Aşağıdaki JSON veri setini sıkı bir Toki Pona dilbilimcisi gözüyle denetle:
+    - 'mi li' veya 'sina li' hatası varsa düzelt.
+    - Tırnak işareti varsa kaldır.
+    - Anlamı Türkçe/İngilizce cümleden sapmış veya yanlış tamlama kurulmuş Toki Pona cümlelerini en doğal 'pu' yapısıyla yeniden yaz ve 'tok_literal_tr' alanını güncelle.
+    - Düzeltilemeyecek kadar bozuk bir satır varsa 'grammar_verified': false yap, kusursuz olanları true bırak.
+
+    Denetlenecek Veri:
+    {response.text}
+    """
+
+    verified_response = None
+    for attempt in range(3):
+        model_name = models_to_try[attempt % len(models_to_try)]
+        try:
+            print(f"Paket {batch_idx}/2 - Gramer Denetimi ({model_name})")
+            verified_response = client.models.generate_content(
+                model=model_name,
+                contents=critic_prompt,
+                config={
+                    "response_mime_type": "application/json",
+                    "response_schema": BatchOutput,
+                    "temperature": 0.2,
+                },
+            )
+            break
+        except Exception as e:
+            print(f"Denetim yoğunluğu ({model_name}): {e}")
+            time.sleep(6)
+
+    final_text = verified_response.text if verified_response else response.text
+
     try:
-        data = json.loads(response.text)
+        data = json.loads(final_text)
     except Exception as e:
         print(f"JSON ayrıştırma hatası (Paket {batch_idx}): {e}")
         continue
@@ -149,7 +134,8 @@ for batch_idx, theme in enumerate(themes, start=1):
     with open(file_path, "a", encoding="utf-8") as f:
         for item in data.get("items", []):
             tr_clean = item["tr"].strip()
-            tok_clean = item["tok"].strip()
+            tok_clean = item["tok"].strip().replace('"', '').replace("'", "")
+            item["tok"] = tok_clean
             if item.get("grammar_verified") and tr_clean and tok_clean and tr_clean.lower() not in existing_tr:
                 item["timestamp"] = datetime.now(timezone.utc).isoformat()
                 f.write(json.dumps(item, ensure_ascii=False) + "\n")
@@ -160,15 +146,12 @@ for batch_idx, theme in enumerate(themes, start=1):
     time.sleep(4)
 
 stats_lines = [
-    "# En Çok Konuşulan 25 Dil + Türkçe & Toki Pona - Canlı İstatistikler",
+    "# Türkçe - İngilizce - Toki Pona Otonom Veri Fabrikası",
     "",
     f"- **Son Güncelleme (UTC):** `{now_utc.strftime('%Y-%m-%d %H:%M:%S')}`",
-    f"- **Toplam Benzersiz Çok Dilli Cümle Seti:** `{len(existing_tr):,}`",
-    f"- **Toplam Paralel Dil Cümlesi (27 Dil):** `{len(existing_tr) * 27:,}`",
+    f"- **Toplam Benzersiz Paralel Set (TR / EN / TOK):** `{len(existing_tr):,}`",
+    f"- **Toplam Cümle Kaydı (3 Dil):** `{len(existing_tr) * 3:,}`",
     f"- **Son Döngüde Eklenen Set:** `+{total_added}`",
-    "",
-    "## Kapsanan 27 Dil",
-    "`tr` (Türkçe), `tok` (Toki Pona), `en` (İngilizce), `zh` (Çince), `hi` (Hintçe), `es` (İspanyolca), `ar` (Standart Arapça), `fr` (Fransızca), `bn` (Bengalce), `pt` (Portekizce), `ur` (Urduca), `id` (Endonezce), `de` (Almanca), `ja` (Japonca), `pcm` (Nijerya Pidgin), `arz` (Mısır Arapçası), `mr` (Marathi), `te` (Telugu), `ha` (Hausa), `ta` (Tamilce), `pnb` (Batı Pencapçası), `sw` (Swahili), `tl` (Tagalog), `ko` (Korece), `fa` (Farsça), `jv` (Cava Dili), `it` (İtalyanca)",
     "",
     "## Kategori Dağılımı",
     "| Kategori | Cümle Seti |",
@@ -180,4 +163,4 @@ for cat, count in category_counts.most_common():
 with open("STATS.md", "w", encoding="utf-8") as sf:
     sf.write("\n".join(stats_lines) + "\n")
 
-print(f"Tamamlandı: +{total_added} yeni 27 dilli set eklendi. Genel Toplam: {len(existing_tr)}")
+print(f"Tamamlandı: +{total_added} yeni TR-EN-TOK seti eklendi. Genel Toplam: {len(existing_tr)}")
