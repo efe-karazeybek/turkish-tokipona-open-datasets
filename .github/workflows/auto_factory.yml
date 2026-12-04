@@ -1,0 +1,36 @@
+name: 7/24 Otonom Veri Fabrikasi
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-dataset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Cek
+        uses: actions/checkout@v4
+
+      - name: Python Kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kutuphaneleri Yukle
+        run: pip install google-genai pydantic
+
+      - name: Veri Uret ve Dogrula
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate_data.py
+
+      - name: Yeni Verileri GitHub Deposuna Kaydet
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Otonom Veri Botu"
+          git add datasets/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Otomatik veri uretimi: $(date -u +'%Y-%m-%d %H:%M')" && git push)
