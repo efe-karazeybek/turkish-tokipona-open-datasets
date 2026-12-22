@@ -34483,3 +34483,6 @@
 {"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Ben komik hikayeler anlatmayı severim.", "output": "mi wile toki e toki lili pi moli ala."}
 {"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "mi wile toki e toki lili pi moli ala.", "output": "Türkçe: Ben komik hikayeler anlatmayı severim.\nKelime Analizi: ben iste konuş nesne söz küçük ait ölüm değil\nSitelen Pona: 󱤴󱥷󱥬󱤉󱥬󱤨󱥍󱤷󱤂."}
 {"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "I like telling funny stories.", "output": "mi wile toki e toki lili pi moli ala."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Hızlı araba sürüyorum.", "output": "mi tawa wawa e ilo tawa."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "mi tawa wawa e ilo tawa.", "output": "Türkçe: Hızlı araba sürüyorum.\nKelime Analizi: ben hareket etmek hızlı nesne belirteci araç hareket\nSitelen Pona: 󱤴󱥩󱥵󱤉󱤎󱥩."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "I am driving a fast car.", "output": "mi tawa wawa e ilo tawa."}
