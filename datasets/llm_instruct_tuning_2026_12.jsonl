@@ -35620,3 +35620,42 @@
 {"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Bilgelik tecrübe ile büyür.", "output": "sona suli li kama suli tan pali"}
 {"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "sona suli li kama suli tan pali", "output": "Türkçe: Bilgelik tecrübe ile büyür.\nKelime Analizi: bilgi büyük li gel büyük tan iş\nSitelen Pona: 󱥡󱥣󱤧󱤖󱥣󱥧󱥉"}
 {"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "Wisdom grows with experience.", "output": "sona suli li kama suli tan pali"}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Yarın şehir dışına gideceğiz.", "output": "tenpo kama la mi mute li tawa ma ante."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "tenpo kama la mi mute li tawa ma ante.", "output": "Türkçe: Yarın şehir dışına gideceğiz.\nKelime Analizi: zaman gelecek bağlam ben çok özne gitmek ülke başka\nSitelen Pona: 󱥫󱤖󱤡󱤴󱤼󱤧󱥩󱤰󱤆."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "We will go out of town tomorrow.", "output": "tenpo kama la mi mute li tawa ma ante."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Mutluyum çünkü burası çok güzel.", "output": "mi pona olin tan ni: ma ni li pona mute."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "mi pona olin tan ni: ma ni li pona mute.", "output": "Türkçe: Mutluyum çünkü burası çok güzel.\nKelime Analizi: ben iyi sevgi sebep bu: yer bu özne iyi çok\nSitelen Pona: 󱤴󱥔󱥅󱥧󱥁:󱤰󱥁󱤧󱥔󱤼."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "I am happy because this place is very nice.", "output": "mi pona olin tan ni: ma ni li pona mute."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Bu şapka çok komik.", "output": "len lawa ni li musi mute."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "len lawa ni li musi mute.", "output": "Türkçe: Bu şapka çok komik.\nKelime Analizi: örtü baş bu özne eğlence çok\nSitelen Pona: 󱤥󱤤󱥁󱤧󱤻󱤼."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "This hat is very funny.", "output": "len lawa ni li musi mute."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Cüzdanımı kaybettim.", "output": "ilo mani mi li pakala."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "ilo mani mi li pakala.", "output": "Türkçe: Cüzdanımı kaybettim.\nKelime Analizi: alet para ben özne bozuk\nSitelen Pona: 󱤎󱤲󱤴󱤧󱥈."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "I lost my wallet.", "output": "ilo mani mi li pakala."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Bana biraz ekmek ver.", "output": "o pana e moku kasi tawa mi."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "o pana e moku kasi tawa mi.", "output": "Türkçe: Bana biraz ekmek ver.\nKelime Analizi: emir vermek nesne yemek bitki yön ben\nSitelen Pona: 󱥄󱥌󱤉󱤶󱤗󱥩󱤴."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "Give me some bread.", "output": "o pana e moku kasi tawa mi."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Hadi yemek yiyelim.", "output": "o moku."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "o moku.", "output": "Türkçe: Hadi yemek yiyelim.\nKelime Analizi: emir yemek_içmek\nSitelen Pona: 󱥄󱤶."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "Let's eat food.", "output": "o moku."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Bu çay harika.", "output": "telo kasi ni li pona mute."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "telo kasi ni li pona mute.", "output": "Türkçe: Bu çay harika.\nKelime Analizi: sıvı bitki bu özne iyi çok\nSitelen Pona: 󱥪󱤗󱥁󱤧󱥔󱤼."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "This tea is amazing.", "output": "telo kasi ni li pona mute."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Üzgünüm, seni duymadım.", "output": "ike la mi kute ala e sina."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "ike la mi kute ala e sina.", "output": "Türkçe: Üzgünüm, seni duymadım.\nKelime Analizi: kötü bağlam ben duymak değil nesne sen\nSitelen Pona: 󱤍󱤡󱤴󱤠󱤂󱤉󱥞."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "I am sorry, I didn't hear you.", "output": "ike la mi kute ala e sina."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Mutfakta yemek kalmadı.", "output": "moku ala li lon tomo moku."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "moku ala li lon tomo moku.", "output": "Türkçe: Mutfakta yemek kalmadı.\nKelime Analizi: yemek yok özne içinde ev yemek\nSitelen Pona: 󱤶󱤂󱤧󱤬󱥭󱤶."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "There is no food left in the kitchen.", "output": "moku ala li lon tomo moku."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Hızlıca koştum.", "output": "mi tawa wawa."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "mi tawa wawa.", "output": "Türkçe: Hızlıca koştum.\nKelime Analizi: ben gitmek güç\nSitelen Pona: 󱤴󱥩󱥵."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "I ran fast.", "output": "mi tawa wawa."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Bunu tekrar söyle lütfen.", "output": "o toki sin e ni."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "o toki sin e ni.", "output": "Türkçe: Bunu tekrar söyle lütfen.\nKelime Analizi: emir konuşmak yeni nesne bu\nSitelen Pona: 󱥄󱥬󱥝󱤉󱥁."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "Say this again please.", "output": "o toki sin e ni."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Yemek yapmayı biliyorum.", "output": "mi sona e pali moku."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "mi sona e pali moku.", "output": "Türkçe: Yemek yapmayı biliyorum.\nKelime Analizi: ben bilmek nesne yapmak yemek\nSitelen Pona: 󱤴󱥡󱤉󱥉󱤶."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "I know how to cook.", "output": "mi sona e pali moku."}
+{"instruction": "Aşağıdaki Türkçe cümleyi klasik 'pu' kelimeleri kullanarak Toki Pona diline çevir.", "input": "Hayat çok kısa.", "output": "moli lili li lon."}
+{"instruction": "Aşağıdaki Toki Pona cümleyi Türkçeye çevir ve kelime kelime gramer analizini yap.", "input": "moli lili li lon.", "output": "Türkçe: Hayat çok kısa.\nKelime Analizi: ölüm küçük özne var\nSitelen Pona: 󱤷󱤨󱤧󱤬."}
+{"instruction": "Translate the following English sentence into Toki Pona using classic pu vocabulary.", "input": "Life is very short.", "output": "moli lili li lon."}
